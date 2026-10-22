@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epidaurus</title>
+    <meta name="description" content="An acoustics lab for the ancient theatre at Epidaurus: FDTD wave simulation in WebGPU, the seat rows as a filter, and auralization." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <h1>Epidaurus</h1>
+        <span>why the seat rows sound the way they do</span>
+      </div>
+      <nav class="views" id="variants" aria-label="Variant"></nav>
+      <div class="transport">
+        <button id="btn-play" title="Pause or resume the wave (Space)">Pause</button>
+        <button id="btn-restart" title="Fire the source again (R)">Restart</button>
+        <a href="./validation.html"><button tabindex="-1">Validation</button></a>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="viewport" id="viewport">
+        <canvas id="field"></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="hud tl">
+          <span id="hud-time">t = 0 ms</span>
+          <span id="hud-variant" class="dim">–</span>
+        </div>
+        <div class="hud tr">
+          <span id="hud-listener">–</span>
+          <span id="hud-listener-x" class="dim"></span>
+        </div>
+        <div class="hud br legend">
+          <span><i class="sw source"></i>voice</span>
+          <span><i class="sw listener"></i>listener</span>
+          <span><i class="sw noise"></i>crowd noise</span>
+          <span><i class="sw stone"></i>limestone</span>
+          <span><i class="sw audience"></i>audience</span>
+        </div>
+      </div>
+      <p class="status">
+        grid <b id="s-grid">–</b> <span class="sep">·</span> <b id="s-cells">–</b> cells <span class="sep">·</span> Δx <b id="s-dx">–</b>
+        <span class="sep">·</span> resolved to <b id="s-fmax">–</b> <span class="sep">·</span> step <b id="s-step">0</b>
+        <span class="sep">·</span> <b id="s-rate">–</b> Mcell/s <span id="s-state" class="state"></span>
+      </p>
+    </main>
+
+    <div class="deck">
+      <section class="panel wide">
+        <h2>The seat rows as a filter <span class="sub" id="filter-sub"></span></h2>
+        <div class="toggle" id="path-mode">
+          <button data-value="stage">voice from the stage</button>
+          <button data-value="noise">noise from the crowd</button>
+          <button data-value="difference">stepped − smooth</button>
+        </div>
+        <canvas class="chart tall" id="chart-filter"></canvas>
+        <p class="note" id="filter-note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Runs</h2>
+        <ul class="rows jobs" id="jobs"></ul>
+        <div class="chips">
+          <button id="btn-run-all" class="primary" title="Compute every variant from the stage and from the crowd (A)">Compute A/B</button>
+          <button id="btn-stop" title="Stop after the current run">Stop</button>
+        </div>
+        <p class="note">Each run fires one source and records every seat at once. Six runs cover the three variants for the voice and the crowd noise.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Scene</h2>
+        <ul class="rows">
+          <li><span class="k">Dimensions</span><span class="toggle" id="dims"></span></li>
+          <li><span class="k">Grid</span><span class="toggle" id="grid"><button data-value="0.02">2 cm</button><button data-value="0.01">1 cm</button></span></li>
+          <li><span class="k">Cavea</span><span class="toggle" id="extent"><button data-value="full">full</button><button data-value="lower">lower only</button></span></li>
+          <li><span class="k">Proskenion</span><span class="toggle" id="proskenion"><button data-value="off">off</button><button data-value="on">on</button></span></li>
+          <li><span class="k">Voice</span><span class="toggle wrap" id="source"></span></li>
+          <li><span class="k">Speed</span><input id="in-speed" type="range" min="2" max="200" step="1" value="40" /><output id="out-speed" class="v"></output></li>
+          <li><span class="k">Contrast</span><input id="in-gain" type="range" min="-2" max="2" step="0.05" value="0" /><output id="out-gain" class="v"></output></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Listener</h2>
+        <ul class="rows">
+          <li><span class="k">Seat row</span><input id="in-row" type="range" min="1" max="55" step="1" value="25" /><output id="out-row" class="v"></output></li>
+          <li><span class="k">Crowd noise at row</span><input id="in-noise" type="range" min="1" max="55" step="1" value="12" /><output id="out-noise" class="v"></output></li>
+        </ul>
+        <div class="scroll"><table class="grid" id="listener-table"></table></div>
+        <p class="note">Levels are relative to free field at the same distance, in octave bands. Click the field to move the listener; Shift-click moves the crowd noise.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Along the cavea</h2>
+        <div class="toggle wrap" id="band"></div>
+        <canvas class="chart" id="chart-rows"></canvas>
+        <p class="note">Voice from the stage, level re free field per seat row in the chosen octave band.</p>
+      </section>
+
+      <section class="panel half">
+        <h2>Listen</h2>
+        <div class="chips">
+          <button id="btn-listen" class="primary" title="Play the voice and the crowd (L)">Play</button>
+        </div>
+        <div class="toggle wrap" id="listen-variant"></div>
+        <ul class="rows">
+          <li><span class="k">Voice</span><input id="in-voice" type="range" min="-30" max="10" step="1" value="0" /><output id="out-voice" class="v"></output></li>
+          <li><span class="k">Crowd</span><input id="in-crowd" type="range" min="-40" max="10" step="1" value="-12" /><output id="out-crowd" class="v"></output></li>
+        </ul>
+        <canvas class="spectrogram" id="spectrogram"></canvas>
+        <p class="note" id="listen-note"></p>
+      </section>
+
+      <section class="panel half">
+        <h2>Impulse response</h2>
+        <canvas class="chart" id="chart-ir"></canvas>
+        <p class="note">Energy–time curve at the listener, voice from the stage, after the 2D → 3D correction; 2 ms windows.</p>
+      </section>
+
+      <section class="panel half">
+        <h2>Seat-row cell <span class="sub">one row, periodic</span></h2>
+        <div class="chips"><button id="btn-bloch" title="Sweep the Bloch phase across the Brillouin zone">Compute dispersion</button></div>
+        <canvas class="chart tall" id="chart-bloch"></canvas>
+        <p class="note" id="bloch-note"></p>
+      </section>
+
+      <section class="panel half">
+        <h2>A flight of rows <span class="sub">plane wave at grazing incidence</span></h2>
+        <ul class="rows">
+          <li><span class="k">Grazing angle</span><input id="in-theta" type="range" min="0" max="30" step="1" value="5" /><output id="out-theta" class="v"></output></li>
+        </ul>
+        <div class="chips"><button id="btn-strip" title="Run the strip, stepped and smooth">Compute transmission</button></div>
+        <canvas class="chart tall" id="chart-strip"></canvas>
+        <p class="note" id="strip-note"></p>
+      </section>
+
+      <section class="panel half method">
+        <h2>Method</h2>
+        <p>
+          Linear acoustics on a staggered pressure–velocity grid (the acoustic Yee scheme), second order in space and time,
+          in WebGPU compute shaders at fp32. The cross-section runs from the stage through the orchestra to the top row:
+          a 2D simulation, so every source is a line source. Limestone is a locally reacting impedance and the audience a
+          porous layer, both fitted to the absorption Rindel (2025) used for Epidaurus. Split-field PML absorbs at the edges.
+        </p>
+        <p>
+          Spectra are shown relative to the free field at the same distance, which removes the 2D spreading; listening
+          responses are corrected from line to point source with a half-derivative and 1/√r weighting. The validation page
+          compares the solver with closed-form answers.
+        </p>
+      </section>
+
+      <section class="panel half">
+        <h2>Sources</h2>
+        <div class="scroll"><table class="grid" id="sources"></table></div>
+      </section>
+    </div>
+
+    <footer class="keys">
+      <span><kbd>Space</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>1</kbd>–<kbd>3</kbd> variant</span>
+      <span><kbd>A</kbd> compute A/B</span>
+      <span><kbd>L</kbd> listen</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> listener row</span>
+      <span>click listener · shift-click crowd · wheel zoom · drag pan</span>
+      <a href="https://github.com/ylfeid/epidaurus">Source</a>
+    </footer>
+
+    <div class="unsupported" id="unsupported" hidden>
+      <div>
+        <h2>WebGPU is not available</h2>
+        <p id="unsupported-reason">This page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

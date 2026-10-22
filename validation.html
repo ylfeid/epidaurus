@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epidaurus · Validation</title>
+    <meta name="description" content="The Epidaurus FDTD solver against analytical acoustics: free field, rigid and impedance walls, porous layers, a periodic grating and the PML." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <h1>Epidaurus</h1>
+        <span>validation suite</span>
+      </div>
+      <label>
+        <span class="visually-hidden">Grid spacing</span>
+        <select id="spacing">
+          <option value="0.05">Δx = 5 cm</option>
+          <option value="0.025" selected>Δx = 2.5 cm</option>
+          <option value="0.02">Δx = 2 cm (lab default)</option>
+          <option value="0.01">Δx = 1 cm</option>
+        </select>
+      </label>
+      <div class="transport">
+        <button id="btn-run" title="Run every case on the GPU">Run all</button>
+        <a href="./index.html"><button tabindex="-1">Lab</button></a>
+      </div>
+    </header>
+
+    <p class="suite-intro">
+      Every case runs the same WGSL kernels as the lab and compares them with a closed-form answer. Errors are measured
+      over the band the grid resolves with at least 8 cells per wavelength. The first card checks that the shaders and the
+      CPU reference solver used by <code>npm test</code> agree step for step. <span class="suite-summary" id="summary"></span>
+    </p>
+
+    <div class="deck" id="cases"></div>
+
+    <footer class="keys">
+      <a href="https://github.com/ylfeid/epidaurus">Source</a>
+    </footer>
+
+    <div class="unsupported" id="unsupported" hidden>
+      <div>
+        <h2>WebGPU is not available</h2>
+        <p id="unsupported-reason">This page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/validation.ts"></script>
+  </body>
+</html>
