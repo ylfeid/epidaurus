@@ -2,7 +2,8 @@
 
 An acoustics lab for the ancient theatre at Epidaurus, in the browser. It solves the wave equation across a cross-section of the theatre (stage, orchestra and all 55 seat rows) with a finite-difference time-domain (FDTD) solver in WebGPU compute shaders. It then tests the best-known explanation of why the theatre sounds the way it does: that the stepped seat rows act as an acoustic filter. You can watch the wave climb the cavea, compare stepped rows against a smooth slope and a seated audience, and listen to a voice and a murmuring crowd through each.
 
-**[Open the lab](https://ylfeid.github.io/epidaurus/)** (needs WebGPU) · **[Validation suite](https://ylfeid.github.io/epidaurus/validation.html)**
+**[Open the lab](https://ylfeid.github.io/epidaurus/)** (needs WebGPU)
+**[Validation suite](https://ylfeid.github.io/epidaurus/validation.html)**
 
 ![The voice from the orchestra centre 91 ms after it was spoken: the direct wavefront has reached row 25, and behind it the rows scatter a dense train of waves back down towards the orchestra](docs/hero.jpg)
 
