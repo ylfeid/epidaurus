@@ -22,11 +22,12 @@ This project rebuilds the mechanism from first principles and measures it three 
 
 All results are at Δx = 2 cm, resolved to 2.1 kHz, using Rindel's dimensions. The voice is at the orchestra centre, 1.5 m up, and the crowd noise comes from row 12. Every seat is probed at ear height, 0.8 m above the tread. Levels are relative to the free field at the same distance, so the 2D spreading divides out. The full tables are in [docs/results.md](docs/results.md).
 
-**1. The rows carry a slow surface wave whose band ends at 180 Hz.** A single row with Bloch-periodic sides (see Method) carries a guided wave just below the sound line. Near the zone edge it bends away from the sound line and flattens at **180 Hz**, below the empty-lattice value c/2d = 207 Hz for the 0.35 × 0.75 m rows. Above that edge, up to the next modes at about 250–290 Hz, nothing can travel along the steps as a guided wave. It is backscattered instead. This is the frequency of the dip Psarras et al. measured in the real theatre.
+1. The rows carry a slow surface wave whose band ends at 180 Hz. 
+  A single row with Bloch-periodic sides (see Method) carries a guided wave just below the sound line. Near the zone edge it bends away from the sound line and flattens at **180 Hz**, below the empty-lattice value c/2d = 207 Hz for the 0.35 × 0.75 m rows. Above that edge, up to the next modes at about 250–290 Hz, nothing can travel along the steps as a guided wave. It is backscattered instead. This is the frequency of the dip Psarras et al. measured in the real theatre.
 
 ![Dispersion of the guided wave against the folded sound line](docs/dispersion.svg)
 
-**2. A flight of rows is a band-stop filter at grazing incidence.** Twenty-four rows under a plane wave arriving 5° above the slope behave as follows:
+2. A flight of rows is a band-stop filter at grazing incidence. Twenty-four rows under a plane wave arriving 5° above the slope behave as follows:
 
 - Below 170 Hz, stepped and smooth are within 3 dB of each other.
 - At 180 Hz the stepped rows' level drops by 8–14 dB, and stays down to about 700 Hz.
@@ -35,7 +36,8 @@ All results are at Δx = 2 cm, resolved to 2.1 kHz, using Rindel's dimensions. T
 
 ![Transmission over 24 rows, stepped minus smooth](docs/strip.svg)
 
-**3. In the theatre, the steps separate the crowd from the voice between 200 and 700 Hz.** Sound from the orchestra reaches each row from below at a steeper angle than noise travelling along the rows from other seats. Averaged over all 55 rows, the steps change the level relative to a smooth slope by:
+3. In the theatre, the steps separate the crowd from the voice between 200 and 700 Hz.
+  Sound from the orchestra reaches each row from below at a steeper angle than noise travelling along the rows from other seats. Averaged over all 55 rows, the steps change the level relative to a smooth slope by:
 
 | Path | 125 Hz | 250 Hz | 500 Hz | 1 kHz |
 | --- | --- | --- | --- | --- |
@@ -48,13 +50,13 @@ Against a smooth slope, the steps improve the voice-to-crowd ratio by about 5 dB
 
 ![Stepped minus smooth by row and band, for the voice and for the crowd](docs/steps.svg)
 
-**4. An audience matters more than the steps.** The seated audience is modelled as a porous layer fitted to Rindel's absorption data. Against bare stepped rows, it takes another 6–25 dB out of the voice at 250 Hz–1 kHz, more for the higher rows and frequencies. That is grazing attenuation over the crowd, and the crowd also fills the corners of the steps. In a full theatre the step filter is largely buried under the audience's own absorption.
+4. An audience matters more than the steps. The seated audience is modelled as a porous layer fitted to Rindel's absorption data. Against bare stepped rows, it takes another 6–25 dB out of the voice at 250 Hz–1 kHz, more for the higher rows and frequencies. That is grazing attenuation over the crowd, and the crowd also fills the corners of the steps. In a full theatre the step filter is largely buried under the audience's own absorption.
 
 ![Level re free field by row in four octave bands](docs/rows.svg)
 
-**5. Backscatter adds late energy rather than clarity.** Declercq & Dekeyser credit the backscattered waves with helping the listener. In this model they arrive after the direct sound, and on stepped rows the clarity C50 is about 10 dB *lower* than on a smooth slope (for example, 29 against 38 dB at row 5). With no reverberation, C50 stays at about 20 dB or more everywhere (lowest: 19.7 dB at row 33). The backscatter is audible as a short tail, not as extra clarity.
+5. Backscatter adds late energy rather than clarity. Declercq & Dekeyser credit the backscattered waves with helping the listener. In this model they arrive after the direct sound, and on stepped rows the clarity C50 is about 10 dB *lower* than on a smooth slope (for example, 29 against 38 dB at row 5). With no reverberation, C50 stays at about 20 dB or more everywhere (lowest: 19.7 dB at row 33). The backscatter is audible as a short tail, not as extra clarity.
 
-**Verdict.** The mechanism is real, and the frequencies are right where the measurements put them. The steps do work as a filter, but not as a high-pass with a crossover near 500 Hz. They are a band-stop: it starts at the guided-wave band edge, 180 Hz, and is selective for sound that grazes the rows, which is mostly crowd noise. Wind and the lowest frequencies pass. Once an audience is present, its absorption dominates. Lokki et al. reached a similar conclusion: the measured response is explained by the seat rows, but not as a simple filter.
+**Verdict**. The mechanism is real, and the frequencies are right where the measurements put them. The steps do work as a filter, but not as a high-pass with a crossover near 500 Hz. They are a band-stop: it starts at the guided-wave band edge, 180 Hz, and is selective for sound that grazes the rows, which is mostly crowd noise. Wind and the lowest frequencies pass. Once an audience is present, its absorption dominates. Lokki et al. reached a similar conclusion: the measured response is explained by the seat rows, but not as a simple filter.
 
 ### Listening
 
