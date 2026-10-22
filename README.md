@@ -6,7 +6,7 @@ An acoustics lab for the ancient theatre at Epidaurus, in the browser. It solves
 
 ![The voice from the orchestra centre 91 ms after it was spoken: the direct wavefront has reached row 25, and behind it the rows scatter a dense train of waves back down towards the orchestra](docs/hero.jpg)
 
-## The claim
+## Central claim
 
 Declercq & Dekeyser (2007) modelled Epidaurus with diffraction theory. They argued that the periodic seat rows act as a filter: they suppress low-frequency background noise, such as a murmuring audience or wind, and pass the higher frequencies of the voice. They also argued that waves scattered back from the rows help the listener. Popular accounts usually give the crossover as about 500 Hz.
 
