@@ -100,10 +100,10 @@ const peak = (x: ArrayLike<number>) => {
 
 const freeField: Case = {
   id: 'free-field',
-  title: 'Free-field line source',
+  title: 'free-field line source',
   description:
-    'A Gaussian pulse from one cell in an open domain, against the exact 2D Green’s function convolved with the same pulse. ' +
-    'Probes sit along the grid axis and the diagonal, where numerical dispersion differs. Also checks the 1/√r decay of the peak ' +
+    'a Gaussian pulse from one cell in an open domain, against the exact 2D Green’s function convolved with the same pulse. ' +
+    'probes sit along the grid axis and the diagonal, where numerical dispersion differs. also checks the 1/√r decay of the peak ' +
     'and, after the 2D → 3D correction, the 1/r point-source waveform.',
   async run(runner, dx) {
     const ppw = 8;
@@ -171,7 +171,7 @@ const freeField: Case = {
       cells: grid.nx * grid.ny,
       steps,
       plots: [
-        { title: 'Pressure at the axis probes', xLabel: 't (ms)', curves },
+        { title: 'pressure at the axis probes', xLabel: 't (ms)', curves },
         {
           title: '2D → 3D correction at the far probe',
           xLabel: 't (ms)',
@@ -189,9 +189,9 @@ const freeField: Case = {
 
 const rigidWall: Case = {
   id: 'rigid-wall',
-  title: 'Rigid-wall reflection',
+  title: 'rigid-wall reflection',
   description:
-    'The same pulse above a rigid floor (the bottom edge of the grid, with no PML). The exact answer is the direct wave plus ' +
+    'the same pulse above a rigid floor (the bottom edge of the grid, with no PML). the exact answer is the direct wave plus ' +
     'an image source mirrored in the floor.',
   async run(runner, dx) {
     const fMax = maxFrequency(dx, 8);
@@ -245,7 +245,7 @@ const rigidWall: Case = {
       metrics,
       cells: nx * ny,
       steps,
-      plots: [{ title: 'Direct sound and floor reflection (middle probe)', xLabel: 't (ms)', curves }],
+      plots: [{ title: 'direct sound and floor reflection (middle probe)', xLabel: 't (ms)', curves }],
     };
   },
 };
@@ -310,9 +310,9 @@ const reflectionError = (f: number[], r: Complex[], exact: (f: number) => Comple
 
 const impedanceWall: Case = {
   id: 'impedance',
-  title: 'Impedance boundary, normal incidence',
+  title: 'impedance boundary, normal incidence',
   description:
-    'A plane wave in a rigid duct hits a locally reacting wall Z = R + jωM + K/(jω). The reflection coefficient from the ' +
+    'a plane wave in a rigid duct hits a locally reacting wall Z = R + jωM + K/(jω). the reflection coefficient from the ' +
     'run (sample run minus a reference run) is compared with (Z − ρc)/(Z + ρc).',
   async run(runner, dx) {
     const z0 = 1.204 * C0;
@@ -355,10 +355,10 @@ const impedanceWall: Case = {
 
 const porousLayer: Case = {
   id: 'porous-layer',
-  title: 'Porous (audience) layer',
+  title: 'porous (audience) layer',
   description:
-    'A rigid-backed layer of Rayleigh fluid with flow resistivity σ and porosity φ, the model used for the audience. ' +
-    'Compared with the transfer-matrix result Zs = −j·Zc·cot(k d). The second layer is the audience fit.',
+    'a rigid-backed layer of Rayleigh fluid with flow resistivity σ and porosity φ, the model used for the audience. ' +
+    'compared with the transfer-matrix result Zs = −j·Zc·cot(k d). the second layer is the audience fit.',
   async run(runner, dx) {
     const audience = fitLayer(RINDEL_AUDIENCE, AUDIENCE_HEIGHT).material as Extract<Material, { kind: 'fluid' }>;
     const tests = [
@@ -395,7 +395,7 @@ const porousLayer: Case = {
       metrics,
       cells,
       steps,
-      plots: [{ title: 'Normal-incidence absorption 1 − |R|²', xLabel: 'f (Hz)', curves, yRange: [0, 1] }],
+      plots: [{ title: 'normal-incidence absorption 1 − |R|²', xLabel: 'f (Hz)', curves, yRange: [0, 1] }],
     };
   },
 };
@@ -404,10 +404,10 @@ const porousLayer: Case = {
 
 const grating: Case = {
   id: 'grating',
-  title: 'Periodic grating',
+  title: 'periodic grating',
   description:
-    'A plane wave falls on a rigid rectangular-groove grating with the period of one seat row (0.75 m), simulated as a single ' +
-    'period with periodic sides. The reflected field is split into Floquet orders along a line above the grating. Below the ' +
+    'a plane wave falls on a rigid rectangular-groove grating with the period of one seat row (0.75 m), simulated as a single ' +
+    'period with periodic sides. the reflected field is split into Floquet orders along a line above the grating. below the ' +
     'Rayleigh–Wood frequency c/d only the specular order can carry energy; above it the ±1 orders open at the angle the ' +
     'grating equation predicts, and the energy of all propagating orders must add up to the incident energy.',
   async run(runner, dx) {
@@ -515,7 +515,7 @@ const grating: Case = {
       ],
       plots: [
         {
-          title: `Reflected energy per order (c/d = ${fWood.toFixed(0)} Hz)`,
+          title: `reflected energy per order (c/d = ${fWood.toFixed(0)} Hz)`,
           xLabel: 'f (Hz)',
           yRange: [0, 1.1],
           curves: [
@@ -535,8 +535,8 @@ const pmlReflection: Case = {
   id: 'pml',
   title: 'PML reflection',
   description:
-    'A pulse next to the absorbing boundary in a small domain, against the same probe in a domain large enough that nothing ' +
-    'returns in the window. The difference is what the PML reflects.',
+    'a pulse next to the absorbing boundary in a small domain, against the same probe in a domain large enough that nothing ' +
+    'returns in the window. the difference is what the PML reflects.',
   async run(runner, dx) {
     const fMax = maxFrequency(dx, 8);
     const pulse = gaussianPulse(fMax);
@@ -562,7 +562,7 @@ const pmlReflection: Case = {
       metrics: [{ label: 'reflected / direct peak', value: db(peak(diff) / peak(b)), unit: 'dB', limit: -40 }],
       plots: [
         {
-          title: 'Probe near the PML: small domain minus large domain',
+          title: 'probe near the PML: small domain minus large domain',
           xLabel: 't (ms)',
           curves: [
             { label: 'direct (large domain)', color: '--series-3', x: t, y: b },
@@ -635,5 +635,5 @@ export const crossCheck = async (a: Runner, b: Runner): Promise<CaseResult> => {
       curves.push({ label: 'CPU reference', color: '--series-2', x: t, y: column(rb, scene.probes.length, 1), dashed: true });
     }
   }
-  return { metrics, cells, steps: 2 * steps * scenes.length, plots: [{ title: 'Probe behind the rigid block', xLabel: 't (ms)', curves }] };
+  return { metrics, cells, steps: 2 * steps * scenes.length, plots: [{ title: 'probe behind the rigid block', xLabel: 't (ms)', curves }] };
 };

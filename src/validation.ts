@@ -21,9 +21,9 @@ interface Card {
 const CARDS: Card[] = [
   {
     id: 'cross-check',
-    title: 'Shaders vs CPU reference',
+    title: 'shaders vs CPU reference',
     description:
-      'Two small scenes that touch every branch of the update (PML, rigid, impedance and porous cells, the rigid outer wall, ' +
+      'two small scenes that touch every branch of the update (PML, rigid, impedance and porous cells, the rigid outer wall, ' +
       'the sheared periodic wrap), run by the WGSL kernels and by CpuFdtd in double precision. Δx = 5 cm whatever the setting.',
     run: (gpu) => crossCheck(gpu, cpuRunner),
   },
@@ -89,7 +89,7 @@ const render = (view: ReturnType<typeof buildCard>, result: CaseResult, seconds:
 const init = async () => {
   if (!navigator.gpu) return fail();
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) return fail('No suitable GPU adapter was found.');
+  if (!adapter) return fail('no suitable GPU adapter was found.');
   const device = await adapter.requestDevice({
     requiredLimits: {
       maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize,
@@ -97,7 +97,7 @@ const init = async () => {
     },
   });
   device.lost.then((info) => {
-    if (info.reason !== 'destroyed') fail(`The GPU device was lost: ${info.message}`);
+    if (info.reason !== 'destroyed') fail(`the GPU device was lost: ${info.message}`);
   });
 
   const views = CARDS.map((c) => ({ card: c, view: buildCard(c) }));

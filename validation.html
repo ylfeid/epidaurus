@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Epidaurus · Validation</title>
+    <title>epidaurus · Validation</title>
     <meta name="description" content="The Epidaurus FDTD solver against analytical acoustics: free field, rigid and impedance walls, porous layers, a periodic grating and the PML." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#000000" />
@@ -14,11 +14,11 @@
       <div class="brand">
         <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
         <span class="slash">/</span>
-        <h1>Epidaurus</h1>
+        <h1>epidaurus</h1>
         <span class="meta">validation suite</span>
       </div>
       <label>
-        <span class="visually-hidden">Grid spacing</span>
+        <span class="visually-hidden">grid spacing</span>
         <select id="spacing">
           <option value="0.05">Δx = 5 cm</option>
           <option value="0.025" selected>Δx = 2.5 cm</option>
@@ -27,15 +27,15 @@
         </select>
       </label>
       <div class="transport">
-        <button id="btn-run" title="Run every case on the GPU">run all</button>
+        <button id="btn-run" title="run every case on the GPU">run all</button>
         <a href="./index.html">lab</a>
       </div>
     </header>
 
     <section class="intro">
     <p class="suite-intro">
-      Every case runs the same WGSL kernels as the lab and compares them with a closed-form answer. Errors are measured
-      over the band the grid resolves with at least 8 cells per wavelength. The first card checks that the shaders and the
+      every case runs the same WGSL kernels as the lab and compares them with a closed-form answer. errors are measured
+      over the band the grid resolves with at least 8 cells per wavelength. the first card checks that the shaders and the
       CPU reference solver used by <code>npm test</code> agree step for step. <span class="suite-summary" id="summary"></span>
     </p>
     </section>
@@ -49,7 +49,7 @@
     <div class="unsupported" id="unsupported" hidden>
       <div>
         <h2>WebGPU is not available</h2>
-        <p id="unsupported-reason">This page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+        <p id="unsupported-reason">this page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
       </div>
     </div>
 

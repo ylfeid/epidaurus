@@ -68,7 +68,7 @@ interface Job {
 const init = async () => {
   if (!navigator.gpu) return fail();
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) return fail('No suitable GPU adapter was found.');
+  if (!adapter) return fail('no suitable GPU adapter was found.');
   const device = await adapter.requestDevice({
     requiredLimits: {
       maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize,
@@ -76,7 +76,7 @@ const init = async () => {
     },
   });
   device.lost.then((info) => {
-    if (info.reason !== 'destroyed') fail(`The GPU device was lost: ${info.message}`);
+    if (info.reason !== 'destroyed') fail(`the GPU device was lost: ${info.message}`);
   });
   const app = new App(device, new Renderer(device, $<HTMLCanvasElement>('field')));
   app.start();
@@ -708,17 +708,17 @@ class App {
   private drawSources() {
     const d = this.options.dims;
     const rows: [string, string, string][] = [
-      ['Orchestra radius', `${d.orchestraRadius.value} m`, d.orchestraRadius.source],
-      ['Passage to first step', `${d.passage.value} m`, d.passage.source],
-      ['Lower cavea', `${d.lower.count} rows, ${d.lower.riser.value.toFixed(3)} × ${d.lower.tread.value} m`, `${d.lower.riser.source}; ${d.lower.tread.source}`],
-      ['Diazoma', `${d.diazoma.value} m`, d.diazoma.source],
-      ['Upper cavea', `${d.upper.count} rows, ${d.upper.riser.value.toFixed(3)} × ${d.upper.tread.value} m`, d.upper.riser.source],
-      ['Proskenion', `${d.proskenionHeight.value} m high, ${d.proskenionDepth.value} m deep`, `${d.proskenionHeight.source}; depth ${d.proskenionDepth.source}`],
-      ['Ear, voice height', '0.8 m above the seat, 1.5 m', 'assumed; Lokki et al. 2013 use 1.5 m for the orchestra source'],
-      ['Stone, audience absorption', 'octave bands 63 Hz–8 kHz', 'Rindel 2025, Table III'],
+      ['orchestra radius', `${d.orchestraRadius.value} m`, d.orchestraRadius.source],
+      ['passage to first step', `${d.passage.value} m`, d.passage.source],
+      ['lower cavea', `${d.lower.count} rows, ${d.lower.riser.value.toFixed(3)} × ${d.lower.tread.value} m`, `${d.lower.riser.source}; ${d.lower.tread.source}`],
+      ['diazoma', `${d.diazoma.value} m`, d.diazoma.source],
+      ['upper cavea', `${d.upper.count} rows, ${d.upper.riser.value.toFixed(3)} × ${d.upper.tread.value} m`, d.upper.riser.source],
+      ['proskenion', `${d.proskenionHeight.value} m high, ${d.proskenionDepth.value} m deep`, `${d.proskenionHeight.source}; depth ${d.proskenionDepth.source}`],
+      ['ear, voice height', '0.8 m above the seat, 1.5 m', 'assumed; Lokki et al. 2013 use 1.5 m for the orchestra source'],
+      ['stone, audience absorption', 'octave bands 63 Hz–8 kHz', 'Rindel 2025, Table III'],
     ];
     const t = $('sources');
-    t.innerHTML = '<tr><th>Dimension</th><th>Value</th><th>Source</th></tr>';
+    t.innerHTML = '<tr><th>dimension</th><th>value</th><th>source</th></tr>';
     for (const [a, b, s] of rows) {
       const tr = document.createElement('tr');
       tr.innerHTML = '<td class="label"></td><td></td><td class="label"></td>';
@@ -829,8 +829,8 @@ class App {
     });
     $('filter-note').textContent =
       this.filterMode === 'difference'
-        ? 'Stepped minus smooth: what the steps themselves do, for the voice and for the crowd noise at the same seat.'
-        : 'Level relative to free field at the same distance, 1/6-octave smoothed. Dotted: grating frequencies for the direct sound’s grazing angle at this seat, and the Bloch band edge once computed.';
+        ? 'stepped minus smooth: what the steps themselves do, for the voice and for the crowd noise at the same seat.'
+        : 'level relative to free field at the same distance, 1/6-octave smoothed. dotted: grating frequencies for the direct sound’s grazing angle at this seat, and the Bloch band edge once computed.';
   }
 
   private drawRows() {
@@ -917,8 +917,8 @@ class App {
     const noNoise = this.listenVariant !== 'dry' && !this.result(this.listenVariant, 'noise');
     $('listen-note').textContent = [
       missing ? `${VARIANT_LABEL[this.listenVariant as Variant]} has not been computed yet.` : '',
-      noNoise && !missing ? 'Crowd noise not computed for this variant: Compute A/B.' : '',
-      `Synthesized voice and crowd. The simulation resolves sound up to ${(fMax / 1000).toFixed(1)} kHz, so the theatre is band-limited there${this.options.dx > 0.01 ? '; the 1 cm grid doubles it' : ''}. Dry is the same mix at 10 m in free field.`,
+      noNoise && !missing ? 'crowd noise not computed for this variant: Compute A/B.' : '',
+      `synthesized voice and crowd. the simulation resolves sound up to ${(fMax / 1000).toFixed(1)} kHz, so the theatre is band-limited there${this.options.dx > 0.01 ? '; the 1 cm grid doubles it' : ''}. dry is the same mix at 10 m in free field.`,
     ]
       .filter(Boolean)
       .join(' ');
@@ -1014,8 +1014,8 @@ class App {
     this.charts.bloch.draw({ series, xRange: [0, 1], yRange: [0, fMax], xLabel: 'k∥ d / π', yUnit: ' Hz', emptyText: '' });
     const edge = this.blochEdge();
     $('bloch-note').textContent = this.bloch
-      ? `Rows ${shape.riser.toFixed(3)} × ${shape.tread.toFixed(3)} m, period d = ${d.toFixed(3)} m along the slope. Points below the folded sound line are waves bound to the steps; the lowest band bends away from the sound line and flattens at ${edge ? edge.toFixed(0) + ' Hz' : '–'}, below c/2d = ${(C0 / (2 * d)).toFixed(0)} Hz. Grazing sound between that edge and the next band cannot travel along the steps as a guided wave.`
-      : 'One row with sheared periodic sides and a Bloch phase across the period: the dispersion of waves guided along the staircase, against the empty-lattice sound line. Runs on the CPU in a worker, about 10 s.';
+      ? `rows ${shape.riser.toFixed(3)} × ${shape.tread.toFixed(3)} m, period d = ${d.toFixed(3)} m along the slope. points below the folded sound line are waves bound to the steps; the lowest band bends away from the sound line and flattens at ${edge ? edge.toFixed(0) + ' Hz' : '–'}, below c/2d = ${(C0 / (2 * d)).toFixed(0)} Hz. grazing sound between that edge and the next band cannot travel along the steps as a guided wave.`
+      : 'one row with sheared periodic sides and a Bloch phase across the period: the dispersion of waves guided along the staircase, against the empty-lattice sound line. runs on the CPU in a worker, about 10 s.';
   }
 
   private async computeStrip() {
@@ -1069,8 +1069,8 @@ class App {
       emptyText: '',
     });
     $('strip-note').textContent = s
-      ? `24 rows, plane wave at ${s.theta}° to the mean slope, level at ear height averaged over the last 8 rows, stepped minus smooth. Below the backward-order frequency the steps can only guide or reflect; above it they scatter energy back down the slope.`
-      : 'A flight of 24 rows under a plane wave arriving along the slope, like sound from the orchestra reaching the cavea. Runs on the GPU, stepped then smooth.';
+      ? `24 rows, plane wave at ${s.theta}° to the mean slope, level at ear height averaged over the last 8 rows, stepped minus smooth. below the backward-order frequency the steps can only guide or reflect; above it they scatter energy back down the slope.`
+      : 'a flight of 24 rows under a plane wave arriving along the slope, like sound from the orchestra reaching the cavea. runs on the GPU, stepped then smooth.';
   }
 
   // ------------------------------------------------------------- export

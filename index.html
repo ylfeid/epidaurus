@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Epidaurus</title>
+    <title>epidaurus</title>
     <meta name="description" content="An acoustics lab for the ancient theatre at Epidaurus: FDTD wave simulation in WebGPU, the seat rows as a filter, and auralization." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#000000" />
@@ -14,13 +14,13 @@
       <div class="brand">
         <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
         <span class="slash">/</span>
-        <h1>Epidaurus</h1>
+        <h1>epidaurus</h1>
         <span class="meta">acoustics · 2026</span>
       </div>
-      <nav class="views" id="variants" aria-label="Variant"></nav>
+      <nav class="views" id="variants" aria-label="variant"></nav>
       <div class="transport">
-        <button id="btn-play" title="Pause or resume the wave (Space)">pause</button>
-        <button id="btn-restart" title="Fire the source again (R)">restart</button>
+        <button id="btn-play" title="pause or resume the wave (Space)">pause</button>
+        <button id="btn-restart" title="fire the source again (R)">restart</button>
         <a href="./validation.html">validation</a>
       </div>
     </header>
@@ -54,7 +54,7 @@
 
     <div class="deck">
       <section class="panel wide">
-        <h2>The seat rows as a filter <span class="sub" id="filter-sub"></span></h2>
+        <h2>the seat rows as a filter <span class="sub" id="filter-sub"></span></h2>
         <div class="toggle" id="path-mode">
           <button data-value="stage">voice from the stage</button>
           <button data-value="noise">noise from the crowd</button>
@@ -65,105 +65,105 @@
       </section>
 
       <section class="panel">
-        <h2>Runs</h2>
+        <h2>runs</h2>
         <ul class="rows jobs" id="jobs"></ul>
         <div class="chips">
-          <button id="btn-run-all" class="primary" title="Compute every variant from the stage and from the crowd (A)">compute A/B</button>
-          <button id="btn-stop" title="Stop after the current run">stop</button>
+          <button id="btn-run-all" class="primary" title="compute every variant from the stage and from the crowd (A)">compute A/B</button>
+          <button id="btn-stop" title="stop after the current run">stop</button>
         </div>
-        <p class="note">Each run fires one source and records every seat at once. Six runs cover the three variants for the voice and the crowd noise.</p>
+        <p class="note">each run fires one source and records every seat at once. six runs cover the three variants for the voice and the crowd noise.</p>
       </section>
 
       <section class="panel">
-        <h2>Scene</h2>
+        <h2>scene</h2>
         <ul class="rows">
-          <li><span class="k">Dimensions</span><span class="toggle" id="dims"></span></li>
-          <li><span class="k">Grid</span><span class="toggle" id="grid"><button data-value="0.02">2 cm</button><button data-value="0.01">1 cm</button></span></li>
-          <li><span class="k">Cavea</span><span class="toggle" id="extent"><button data-value="full">full</button><button data-value="lower">lower only</button></span></li>
-          <li><span class="k">Proskenion</span><span class="toggle" id="proskenion"><button data-value="off">off</button><button data-value="on">on</button></span></li>
-          <li><span class="k">Voice</span><span class="toggle wrap" id="source"></span></li>
-          <li><span class="k">Speed</span><input id="in-speed" type="range" min="2" max="200" step="1" value="40" /><output id="out-speed" class="v"></output></li>
-          <li><span class="k">Contrast</span><input id="in-gain" type="range" min="-2" max="2" step="0.05" value="0" /><output id="out-gain" class="v"></output></li>
+          <li><span class="k">dimensions</span><span class="toggle" id="dims"></span></li>
+          <li><span class="k">grid</span><span class="toggle" id="grid"><button data-value="0.02">2 cm</button><button data-value="0.01">1 cm</button></span></li>
+          <li><span class="k">cavea</span><span class="toggle" id="extent"><button data-value="full">full</button><button data-value="lower">lower only</button></span></li>
+          <li><span class="k">proskenion</span><span class="toggle" id="proskenion"><button data-value="off">off</button><button data-value="on">on</button></span></li>
+          <li><span class="k">voice</span><span class="toggle wrap" id="source"></span></li>
+          <li><span class="k">speed</span><input id="in-speed" type="range" min="2" max="200" step="1" value="40" /><output id="out-speed" class="v"></output></li>
+          <li><span class="k">contrast</span><input id="in-gain" type="range" min="-2" max="2" step="0.05" value="0" /><output id="out-gain" class="v"></output></li>
         </ul>
       </section>
 
       <section class="panel">
-        <h2>Listener</h2>
+        <h2>listener</h2>
         <ul class="rows">
-          <li><span class="k">Seat row</span><input id="in-row" type="range" min="1" max="55" step="1" value="25" /><output id="out-row" class="v"></output></li>
-          <li><span class="k">Crowd noise at row</span><input id="in-noise" type="range" min="1" max="55" step="1" value="12" /><output id="out-noise" class="v"></output></li>
+          <li><span class="k">seat row</span><input id="in-row" type="range" min="1" max="55" step="1" value="25" /><output id="out-row" class="v"></output></li>
+          <li><span class="k">crowd noise at row</span><input id="in-noise" type="range" min="1" max="55" step="1" value="12" /><output id="out-noise" class="v"></output></li>
         </ul>
         <div class="scroll"><table class="grid" id="listener-table"></table></div>
-        <p class="note">Levels are relative to free field at the same distance, in octave bands. Click the field to move the listener; Shift-click moves the crowd noise.</p>
+        <p class="note">levels are relative to free field at the same distance, in octave bands. click the field to move the listener; Shift-click moves the crowd noise.</p>
       </section>
 
       <section class="panel">
-        <h2>Along the cavea</h2>
+        <h2>along the cavea</h2>
         <div class="toggle wrap" id="band"></div>
         <canvas class="chart" id="chart-rows"></canvas>
-        <p class="note">Voice from the stage, level re free field per seat row in the chosen octave band.</p>
+        <p class="note">voice from the stage, level re free field per seat row in the chosen octave band.</p>
       </section>
 
       <section class="panel half">
-        <h2>Listen</h2>
+        <h2>listen</h2>
         <div class="chips">
-          <button id="btn-listen" class="primary" title="Play the voice and the crowd (L)">play</button>
+          <button id="btn-listen" class="primary" title="play the voice and the crowd (L)">play</button>
         </div>
         <div class="toggle wrap" id="listen-variant"></div>
         <ul class="rows">
-          <li><span class="k">Voice</span><input id="in-voice" type="range" min="-30" max="10" step="1" value="0" /><output id="out-voice" class="v"></output></li>
-          <li><span class="k">Crowd</span><input id="in-crowd" type="range" min="-40" max="10" step="1" value="-12" /><output id="out-crowd" class="v"></output></li>
+          <li><span class="k">voice</span><input id="in-voice" type="range" min="-30" max="10" step="1" value="0" /><output id="out-voice" class="v"></output></li>
+          <li><span class="k">crowd</span><input id="in-crowd" type="range" min="-40" max="10" step="1" value="-12" /><output id="out-crowd" class="v"></output></li>
         </ul>
         <canvas class="spectrogram" id="spectrogram"></canvas>
         <p class="note" id="listen-note"></p>
       </section>
 
       <section class="panel half">
-        <h2>Impulse response</h2>
+        <h2>impulse response</h2>
         <canvas class="chart" id="chart-ir"></canvas>
-        <p class="note">Energy–time curve at the listener, voice from the stage, after the 2D → 3D correction; 2 ms windows.</p>
+        <p class="note">energy–time curve at the listener, voice from the stage, after the 2D → 3D correction; 2 ms windows.</p>
       </section>
 
       <section class="panel half">
-        <h2>Seat-row cell <span class="sub">one row, periodic</span></h2>
-        <div class="chips"><button id="btn-bloch" title="Sweep the Bloch phase across the Brillouin zone">compute dispersion</button></div>
+        <h2>seat-row cell <span class="sub">one row, periodic</span></h2>
+        <div class="chips"><button id="btn-bloch" title="sweep the Bloch phase across the Brillouin zone">compute dispersion</button></div>
         <canvas class="chart tall" id="chart-bloch"></canvas>
         <p class="note" id="bloch-note"></p>
       </section>
 
       <section class="panel half">
-        <h2>A flight of rows <span class="sub">plane wave at grazing incidence</span></h2>
+        <h2>a flight of rows <span class="sub">plane wave at grazing incidence</span></h2>
         <ul class="rows">
-          <li><span class="k">Grazing angle</span><input id="in-theta" type="range" min="0" max="30" step="1" value="5" /><output id="out-theta" class="v"></output></li>
+          <li><span class="k">grazing angle</span><input id="in-theta" type="range" min="0" max="30" step="1" value="5" /><output id="out-theta" class="v"></output></li>
         </ul>
-        <div class="chips"><button id="btn-strip" title="Run the strip, stepped and smooth">compute transmission</button></div>
+        <div class="chips"><button id="btn-strip" title="run the strip, stepped and smooth">compute transmission</button></div>
         <canvas class="chart tall" id="chart-strip"></canvas>
         <p class="note" id="strip-note"></p>
       </section>
 
       <section class="panel half method">
-        <h2>Method</h2>
+        <h2>method</h2>
         <p>
-          Linear acoustics on a staggered pressure–velocity grid (the acoustic Yee scheme), second order in space and time,
-          in WebGPU compute shaders at fp32. The cross-section runs from the stage through the orchestra to the top row:
-          a 2D simulation, so every source is a line source. Limestone is a locally reacting impedance and the audience a
-          porous layer, both fitted to the absorption Rindel (2025) used for Epidaurus. Split-field PML absorbs at the edges.
+          linear acoustics on a staggered pressure–velocity grid (the acoustic Yee scheme), second order in space and time,
+          in WebGPU compute shaders at fp32. the cross-section runs from the stage through the orchestra to the top row:
+          a 2D simulation, so every source is a line source. limestone is a locally reacting impedance and the audience a
+          porous layer, both fitted to the absorption Rindel (2025) used for Epidaurus. split-field PML absorbs at the edges.
         </p>
         <p>
-          Spectra are shown relative to the free field at the same distance, which removes the 2D spreading; listening
-          responses are corrected from line to point source with a half-derivative and 1/√r weighting. The validation page
+          spectra are shown relative to the free field at the same distance, which removes the 2D spreading; listening
+          responses are corrected from line to point source with a half-derivative and 1/√r weighting. the validation page
           compares the solver with closed-form answers.
         </p>
       </section>
 
       <section class="panel half">
-        <h2>Sources</h2>
+        <h2>sources</h2>
         <div class="scroll"><table class="grid" id="sources"></table></div>
       </section>
     </div>
 
     <footer class="keys">
-      <span><kbd>Space</kbd> pause</span>
+      <span><kbd>space</kbd> pause</span>
       <span><kbd>R</kbd> restart</span>
       <span><kbd>1</kbd>–<kbd>3</kbd> variant</span>
       <span><kbd>A</kbd> compute A/B</span>
@@ -176,7 +176,7 @@
     <div class="unsupported" id="unsupported" hidden>
       <div>
         <h2>WebGPU is not available</h2>
-        <p id="unsupported-reason">This page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+        <p id="unsupported-reason">this page needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
       </div>
     </div>
 

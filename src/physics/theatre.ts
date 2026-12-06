@@ -92,9 +92,9 @@ export const VARIANTS = ['stepped', 'smooth', 'audience'] as const;
 export type Variant = (typeof VARIANTS)[number];
 
 export const VARIANT_LABEL: Record<Variant, string> = {
-  stepped: 'Stepped rows',
-  smooth: 'Smooth slope',
-  audience: 'With audience',
+  stepped: 'stepped rows',
+  smooth: 'smooth slope',
+  audience: 'with audience',
 };
 
 export type SourcePreset = 'centre' | 'front' | 'logeion';
