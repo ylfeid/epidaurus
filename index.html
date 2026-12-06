@@ -6,22 +6,22 @@
     <title>Epidaurus</title>
     <meta name="description" content="An acoustics lab for the ancient theatre at Epidaurus: FDTD wave simulation in WebGPU, the seat rows as a filter, and auralization." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header class="masthead">
       <div class="brand">
+        <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
+        <span class="slash">/</span>
         <h1>Epidaurus</h1>
-        <span>why the seat rows sound the way they do</span>
+        <span class="meta">acoustics · 2026</span>
       </div>
       <nav class="views" id="variants" aria-label="Variant"></nav>
       <div class="transport">
-        <button id="btn-play" title="Pause or resume the wave (Space)">Pause</button>
-        <button id="btn-restart" title="Fire the source again (R)">Restart</button>
-        <a href="./validation.html"><button tabindex="-1">Validation</button></a>
+        <button id="btn-play" title="Pause or resume the wave (Space)">pause</button>
+        <button id="btn-restart" title="Fire the source again (R)">restart</button>
+        <a href="./validation.html">validation</a>
       </div>
     </header>
 
@@ -68,8 +68,8 @@
         <h2>Runs</h2>
         <ul class="rows jobs" id="jobs"></ul>
         <div class="chips">
-          <button id="btn-run-all" class="primary" title="Compute every variant from the stage and from the crowd (A)">Compute A/B</button>
-          <button id="btn-stop" title="Stop after the current run">Stop</button>
+          <button id="btn-run-all" class="primary" title="Compute every variant from the stage and from the crowd (A)">compute A/B</button>
+          <button id="btn-stop" title="Stop after the current run">stop</button>
         </div>
         <p class="note">Each run fires one source and records every seat at once. Six runs cover the three variants for the voice and the crowd noise.</p>
       </section>
@@ -107,7 +107,7 @@
       <section class="panel half">
         <h2>Listen</h2>
         <div class="chips">
-          <button id="btn-listen" class="primary" title="Play the voice and the crowd (L)">Play</button>
+          <button id="btn-listen" class="primary" title="Play the voice and the crowd (L)">play</button>
         </div>
         <div class="toggle wrap" id="listen-variant"></div>
         <ul class="rows">
@@ -126,7 +126,7 @@
 
       <section class="panel half">
         <h2>Seat-row cell <span class="sub">one row, periodic</span></h2>
-        <div class="chips"><button id="btn-bloch" title="Sweep the Bloch phase across the Brillouin zone">Compute dispersion</button></div>
+        <div class="chips"><button id="btn-bloch" title="Sweep the Bloch phase across the Brillouin zone">compute dispersion</button></div>
         <canvas class="chart tall" id="chart-bloch"></canvas>
         <p class="note" id="bloch-note"></p>
       </section>
@@ -136,7 +136,7 @@
         <ul class="rows">
           <li><span class="k">Grazing angle</span><input id="in-theta" type="range" min="0" max="30" step="1" value="5" /><output id="out-theta" class="v"></output></li>
         </ul>
-        <div class="chips"><button id="btn-strip" title="Run the strip, stepped and smooth">Compute transmission</button></div>
+        <div class="chips"><button id="btn-strip" title="Run the strip, stepped and smooth">compute transmission</button></div>
         <canvas class="chart tall" id="chart-strip"></canvas>
         <p class="note" id="strip-note"></p>
       </section>
@@ -170,7 +170,7 @@
       <span><kbd>L</kbd> listen</span>
       <span><kbd>↑</kbd> <kbd>↓</kbd> listener row</span>
       <span>click listener · shift-click crowd · wheel zoom · drag pan</span>
-      <a href="https://github.com/ylfeid/epidaurus">Source</a>
+      <a href="https://github.com/ylfeid/epidaurus">source ↗</a>
     </footer>
 
     <div class="unsupported" id="unsupported" hidden>

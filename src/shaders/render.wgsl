@@ -18,7 +18,7 @@ struct View {
 @group(0) @binding(1) var<storage, read> p: array<vec2f>;
 @group(0) @binding(2) var<storage, read> cells: array<vec2u>;
 
-const BACKGROUND = vec3f(0.075, 0.075, 0.075);
+const BACKGROUND = vec3f(0.0, 0.0, 0.0);
 const STONE = vec3f(0.29, 0.275, 0.26);
 const STONE_EDGE = vec3f(0.36, 0.345, 0.325);
 const AUDIENCE = vec3f(0.6, 0.64, 0.42);

@@ -6,16 +6,16 @@
     <title>Epidaurus · Validation</title>
     <meta name="description" content="The Epidaurus FDTD solver against analytical acoustics: free field, rigid and impedance walls, porous layers, a periodic grating and the PML." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header class="masthead">
       <div class="brand">
+        <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
+        <span class="slash">/</span>
         <h1>Epidaurus</h1>
-        <span>validation suite</span>
+        <span class="meta">validation suite</span>
       </div>
       <label>
         <span class="visually-hidden">Grid spacing</span>
@@ -27,21 +27,23 @@
         </select>
       </label>
       <div class="transport">
-        <button id="btn-run" title="Run every case on the GPU">Run all</button>
-        <a href="./index.html"><button tabindex="-1">Lab</button></a>
+        <button id="btn-run" title="Run every case on the GPU">run all</button>
+        <a href="./index.html">lab</a>
       </div>
     </header>
 
+    <section class="intro">
     <p class="suite-intro">
       Every case runs the same WGSL kernels as the lab and compares them with a closed-form answer. Errors are measured
       over the band the grid resolves with at least 8 cells per wavelength. The first card checks that the shaders and the
       CPU reference solver used by <code>npm test</code> agree step for step. <span class="suite-summary" id="summary"></span>
     </p>
+    </section>
 
     <div class="deck" id="cases"></div>
 
     <footer class="keys">
-      <a href="https://github.com/ylfeid/epidaurus">Source</a>
+      <a href="https://github.com/ylfeid/epidaurus">source ↗</a>
     </footer>
 
     <div class="unsupported" id="unsupported" hidden>

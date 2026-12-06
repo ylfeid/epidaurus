@@ -461,13 +461,13 @@ class App {
     this.live = null;
     this.jobs.unshift({ key, variant: this.variant, path: 'stage', state: 'queued', progress: 0 });
     this.paused = false;
-    $('btn-play').textContent = 'Pause';
+    $('btn-play').textContent = 'pause';
     this.drawJobs();
   }
 
   private togglePause() {
     this.paused = !this.paused;
-    $('btn-play').textContent = this.paused ? 'Play' : 'Pause';
+    $('btn-play').textContent = this.paused ? 'play' : 'pause';
   }
 
   private startNext() {
@@ -889,11 +889,11 @@ class App {
     const a = this.auralizer;
     if (a.playing) {
       a.stop();
-      $('btn-listen').textContent = 'Play';
+      $('btn-listen').textContent = 'play';
     } else {
       a.select(this.listenVariant);
       await a.play();
-      $('btn-listen').textContent = 'Stop';
+      $('btn-listen').textContent = 'stop';
     }
   }
 
